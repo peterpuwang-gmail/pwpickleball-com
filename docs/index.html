@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>PW Pickleball — Play wise, win more.</title>
+<meta name="theme-color" content="#0A1931">
+<meta name="description" content="PW Pickleball App hub. Play wise, win more.">
+<style>
+:root{--yellow:#E6FF57;--navy:#0A1931;--accent-text:#E6FF57;--bg:#0A1931;--surface:rgba(255,255,255,.07);--text:#fff;--muted:rgba(255,255,255,.72);--line:rgba(255,255,255,.14);--dock:rgba(10,25,49,.72)}
+html[data-theme=light]{--bg:#F6F7F3;--surface:#fff;--text:#0A1931;--muted:rgba(10,25,49,.68);--line:rgba(10,25,49,.12);--dock:rgba(255,255,255,.78);--accent-text:#5A6B00}
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--text)}
+a{color:inherit;text-decoration:none}
+[hidden]{display:none!important}
+.wrap{max-width:520px;margin:auto;padding:20px 18px 120px}
+@media(min-width:768px){.wrap{max-width:720px}}
+header{display:flex;justify-content:space-between;align-items:center}
+.logo{font-weight:900;letter-spacing:.14em;font-size:13px}
+.logo b{background:var(--yellow);color:var(--navy);padding:7px 10px;border-radius:999px;margin-right:8px}
+.toggle{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);background:var(--surface);color:var(--text);border-radius:999px;padding:10px 14px;font-weight:700;cursor:pointer;min-height:44px}
+.toggle svg{width:18px;height:18px}
+:focus-visible{outline:3px solid var(--yellow);outline-offset:3px}
+.hero{padding:44px 2px 28px}
+.eyebrow{color:var(--accent-text);font-weight:800;letter-spacing:.18em;text-transform:uppercase;font-size:12px}
+h1{font-size:clamp(44px,13vw,76px);line-height:.95;letter-spacing:-.04em;margin:14px 0}
+h1 em{color:var(--yellow);font-style:normal}
+html[data-theme=light] h1 em{background:var(--yellow);color:var(--navy);padding:0 .12em;border-radius:.18em}
+.lede,.sub{color:var(--muted);line-height:1.55}
+.lede{font-size:18px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:28px;padding:18px;min-height:168px;display:flex;flex-direction:column;justify-content:space-between;transition:transform .15s ease}
+.card:hover{transform:translateY(-2px)}
+.card-top{display:flex;justify-content:space-between}
+.icon{width:52px;height:52px;border-radius:18px;display:grid;place-items:center;background:rgba(230,255,87,.15);color:var(--accent-text)}
+.icon svg{width:26px;height:26px}
+.badge{font-size:11px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--accent-text)}
+.card h2{font-size:21px;margin:14px 0 4px}
+.card p{margin:0;color:var(--muted);font-size:14px}
+section{margin-top:44px}
+.steps{display:grid;gap:12px}
+@media(min-width:640px){.steps{grid-template-columns:repeat(3,1fr)}}
+.step,.capture{background:var(--surface);border:1px solid var(--line);border-radius:24px;padding:18px}
+.step b{color:var(--accent-text)}
+.step p{color:var(--muted);line-height:1.5;font-size:14px}
+blockquote{margin:0;background:var(--yellow);color:var(--navy);border-radius:28px;padding:26px;font-size:24px;font-weight:800;line-height:1.25}
+blockquote footer{font-size:14px;margin-top:16px}
+.capture{border-radius:28px;padding:22px}
+.capture form{display:flex;gap:10px;flex-wrap:wrap}
+.capture label{flex-basis:100%}
+.capture input{flex:1 1 220px;min-height:52px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--text);padding:0 18px;font-size:16px}
+.capture button{min-height:52px;border:0;border-radius:999px;background:var(--yellow);color:var(--navy);font-weight:900;padding:0 22px;cursor:pointer}
+.note{font-size:13px;color:var(--muted)}
+.dock{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(14px + env(safe-area-inset-bottom));display:flex;gap:6px;padding:8px;border-radius:999px;background:var(--dock);border:1px solid var(--line);backdrop-filter:blur(18px) saturate(1.4);-webkit-backdrop-filter:blur(18px) saturate(1.4);z-index:10}
+.dock a{padding:12px 20px;font-weight:800;min-height:44px;display:flex;align-items:center}
+html{scroll-behavior:smooth}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="logo"><b id="brandMark">PW</b><span id="brandName">PICKLEBALL</span></div>
+    <button class="toggle" id="themeToggle" aria-label="Toggle light and dark theme" aria-pressed="false">
+      <span id="themeIcon" aria-hidden="true"></span><span id="themeLabel">Light</span>
+    </button>
+  </header>
+
+  <main>
+    <div class="hero">
+      <div class="eyebrow" id="heroEyebrow">PW Pickleball App Hub</div>
+      <h1><span id="heroLine1">Play wise,</span><br><em id="heroLine2">win more.</em></h1>
+      <p class="lede" id="heroLede"></p>
+    </div>
+
+    <nav class="grid" id="moduleGrid" aria-label="PW Pickleball modules"></nav>
+    <noscript><p><a href="/books">Publications</a> · <a href="https://wallroom.pwpickleball.com">War Room</a></p></noscript>
+
+    <section id="system" hidden>
+      <h2 id="systemTitle"></h2>
+      <p class="sub" id="systemSub"></p>
+      <div class="steps" id="steps"></div>
+    </section>
+
+    <section id="about" hidden>
+      <blockquote><span id="quoteText"></span><footer id="quoteAuthor"></footer></blockquote>
+    </section>
+
+    <section class="capture" id="contact" hidden>
+      <h2 id="emailHeading"></h2>
+      <p class="sub" id="emailSub"></p>
+      <form id="emailForm" method="post">
+        <label class="note" for="email" id="emailLabel"></label>
+        <input id="email" type="email" autocomplete="email" required>
+        <button type="submit" id="emailButton"></button>
+      </form>
+      <p class="note" id="captureNote" aria-live="polite"></p>
+    </section>
+  </main>
+</div>
+
+<nav class="dock" id="dock" aria-label="Primary"></nav>
+
+<script src="config.js"></script>
+<script src="modules.js"></script>
+<script>
+(function () {
+  var C = window.SITE || {};
+  var T = C.theme || {};
+  var NS = 'http://www.w3.org/2000/svg';
+  var $ = function (id) { return document.getElementById(id); };
+
+  function icon(name) {
+    var s = document.createElementNS(NS, 'svg');
+    s.setAttribute('viewBox', '0 0 24 24');
+    s.setAttribute('fill', 'none');
+    s.setAttribute('stroke', 'currentColor');
+    s.setAttribute('stroke-width', '2');
+    s.setAttribute('stroke-linecap', 'round');
+    s.setAttribute('stroke-linejoin', 'round');
+    s.setAttribute('aria-hidden', 'true');
+    ((window.ICONS || {})[name] || [['circle', { cx: 12, cy: 12, r: 10 }]]).forEach(function (n) {
+      var e = document.createElementNS(NS, n[0]);
+      for (var k in n[1]) e.setAttribute(k, n[1][k]);
+      s.appendChild(e);
+    });
+    return s;
+  }
+
+  function el(tag, cls, text) {
+    var e = document.createElement(tag);
+    if (cls) e.className = cls;
+    if (text != null) e.textContent = text;
+    return e;
+  }
+
+  // Meta and design tokens
+  if (C.meta) {
+    if (C.meta.title) document.title = C.meta.title;
+    if (C.meta.description) document.querySelector('meta[name=description]').content = C.meta.description;
+  }
+  var root = document.documentElement.style;
+  if (T.yellow) root.setProperty('--yellow', T.yellow);
+  if (T.navy) {
+    root.setProperty('--navy', T.navy);
+    document.querySelector('meta[name=theme-color]').content = T.navy;
+  }
+
+  // Brand and hero
+  if (C.brand) { $('brandMark').textContent = C.brand.mark; $('brandName').textContent = C.brand.name; }
+  if (C.hero) {
+    $('heroEyebrow').textContent = C.hero.eyebrow;
+    $('heroLine1').textContent = C.hero.line1;
+    $('heroLine2').textContent = C.hero.line2;
+    $('heroLede').textContent = C.hero.lede;
+  }
+
+  // Theme
+  var btn = $('themeToggle');
+  function apply(t) {
+    document.documentElement.dataset.theme = t;
+    var ti = $('themeIcon');
+    ti.textContent = '';
+    ti.appendChild(icon(t === 'dark' ? 'sun' : 'moon'));
+    $('themeLabel').textContent = t === 'dark' ? 'Light' : 'Dark';
+    btn.setAttribute('aria-pressed', String(t === 'light'));
+    root.setProperty('--bg', t === 'dark' ? (T.navy || '#0A1931') : (T.lightBg || '#F6F7F3'));
+    if (t === 'light' && T.lightAccentText) root.setProperty('--accent-text', T.lightAccentText);
+    else if (T.yellow) root.setProperty('--accent-text', T.yellow);
+    else root.removeProperty('--accent-text');
+    try { localStorage.setItem('pw-theme', t); } catch (e) {}
+  }
+  var saved = null;
+  try { saved = localStorage.getItem('pw-theme'); } catch (e) {}
+  apply(saved === 'light' || saved === 'dark' ? saved : (T.default === 'light' ? 'light' : 'dark'));
+  btn.onclick = function () { apply(document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark'); };
+
+  // Modules
+  (window.MODULES || []).forEach(function (m) {
+    var a = el('a', 'card');
+    a.href = m.href;
+    if (/^https?:/.test(m.href)) a.rel = 'noopener';
+    a.setAttribute('aria-label', m.title + ' — ' + m.subtitle + ' (' + m.status + ')');
+    var top = el('div', 'card-top');
+    var ic = el('span', 'icon');
+    ic.setAttribute('aria-hidden', 'true');
+    ic.appendChild(icon(m.icon));
+    top.appendChild(ic);
+    top.appendChild(el('span', 'badge', m.status));
+    var body = el('div');
+    body.appendChild(el('h2', null, m.title));
+    body.appendChild(el('p', null, m.subtitle));
+    a.appendChild(top);
+    a.appendChild(body);
+    $('moduleGrid').appendChild(a);
+  });
+
+  // System
+  if (C.system) {
+    $('system').hidden = false;
+    $('systemTitle').textContent = C.system.title;
+    $('systemSub').textContent = C.system.sub;
+    (C.system.steps || []).forEach(function (s, i) {
+      var art = el('article', 'step');
+      art.appendChild(el('b', null, ('0' + (i + 1)).slice(-2)));
+      art.appendChild(el('h3', null, s.title));
+      art.appendChild(el('p', null, s.text));
+      $('steps').appendChild(art);
+    });
+  }
+
+  // Quote
+  if (C.quote) {
+    $('about').hidden = false;
+    $('quoteText').textContent = '“' + C.quote.text + '”';
+    $('quoteAuthor').textContent = '— ' + C.quote.author;
+  }
+
+  // Email capture
+  var E = C.email;
+  if (E) {
+    $('contact').hidden = false;
+    $('emailHeading').textContent = E.heading;
+    $('emailSub').textContent = E.sub;
+    $('emailLabel').textContent = E.label;
+    $('email').placeholder = E.placeholder;
+    $('email').name = E.fieldName || 'email';
+    $('emailButton').textContent = E.button;
+    var form = $('emailForm'), note = $('captureNote');
+    if (E.action && E.mode === 'form') {
+      form.action = E.action;
+      form.target = '_blank';
+      form.rel = 'noopener';
+    } else {
+      form.onsubmit = function (ev) {
+        ev.preventDefault();
+        if (!E.action) { note.textContent = E.placeholderMessage; return; }
+        fetch(E.action, { method: 'POST', body: new FormData(form), headers: { Accept: 'application/json' } })
+          .then(function (r) {
+            if (!r.ok) throw new Error(r.status);
+            note.textContent = E.successMessage;
+            form.reset();
+          })
+          .catch(function () { note.textContent = E.errorMessage; });
+      };
+    }
+  }
+
+  // Dock: only links whose target section is visible
+  (C.dock || []).forEach(function (d) {
+    var t = d.href.charAt(0) === '#' ? $(d.href.slice(1)) : null;
+    if (t && t.hidden) return;
+    var a = el('a', null, d.label);
+    a.href = d.href;
+    $('dock').appendChild(a);
+  });
+  if (!$('dock').children.length) $('dock').hidden = true;
+})();
+</script>
+</body>
+</html>
