@@ -23,8 +23,10 @@ need internet/the live site; everything else works offline.
 ## Add a module
 Open `modules.js`, copy an object in `MODULES`, change
 `id/title/subtitle/icon/href/status/accent`, save, refresh.
+`icon` is a key into the `ICONS` map (inline Lucide SVG data) at the bottom of `modules.js`;
+add a new entry there if you need a new icon.
 Do not edit `index.html` to add a card.
 
 ## Before going live
 See `COPILOT_GUIDELINES.md` §3: confirm `wallroom` spelling, `/books` path,
-wire email placeholder to a provider; replace emoji with SVG Lucide (§7).
+wire email placeholder to a provider.
