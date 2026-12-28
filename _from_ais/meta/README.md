@@ -9,7 +9,7 @@ light/dark toggle (persisted), blurred bottom dock (System / About / Contact).
 2. **Double-click `index.html`** — opens in your browser. That's it.
    No npm, no server, no build step. Keep `index.html` + `modules.js` together.
 
-Publications (`/books`) and War Room (https://wallroom.pwpickleball.com)
+Publications (`/books`) and War Room (https://warroom.pwpickleball.com)
 need internet/the live site; everything else works offline.
 
 ## Files

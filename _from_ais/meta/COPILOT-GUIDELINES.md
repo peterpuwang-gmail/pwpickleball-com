@@ -22,7 +22,7 @@ A hub/launcher, not a long sales page; every section earns its scroll.
 Reference only, do not invent claims: The Pickleball Bucket Theory, Think & Dink Lab.
 
 ## 3. ⚠️ Confirm before production
-1. **Confirm `wallroom` spelling:** War Room links to `https://wallroom.pwpickleball.com`
+1. **Confirm `wallroom` spelling:** War Room links to `https://warroom.pwpickleball.com`
    — intentional (wall+room) or should it be `warroom…`? Do not “fix” without confirmation.
 2. **Confirm `/books` path:** Publications links to relative `/books`; confirm live path.
 3. Email capture is a placeholder (`action="#"`); confirm provider

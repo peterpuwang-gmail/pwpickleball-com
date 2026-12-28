@@ -4,7 +4,7 @@
 // No "AI" in marketing copy — use "App".
 const MODULES = [
   { id:"publications", title:"Publications", subtitle:"Books & guides", icon:"book-open", href:"/books", status:"Current" },
-  { id:"war-room", title:"War Room", subtitle:"Plan. Drill. Win.", icon:"target", href:"https://wallroom.pwpickleball.com", status:"Live" },
+  { id:"war-room", title:"War Room", subtitle:"Plan. Drill. Win.", icon:"target", href:"https://warroom.pwpickleball.com", status:"Live" },
   { id:"coaches", title:"Coaches", subtitle:"Find your coach", icon:"graduation-cap", href:"#", status:"Soon" },
   { id:"rating-lab", title:"Rating Lab", subtitle:"Know your level", icon:"chart-column", href:"#", status:"Lab" },
   { id:"social-club", title:"Social Club", subtitle:"Play & connect", icon:"users", href:"#", status:"Club" },

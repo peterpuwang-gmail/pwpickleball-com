@@ -3,7 +3,7 @@
 // Fields: id, title, subtitle (no "AI" in marketing copy — use "App"), icon (key into ICONS below), href, status, accent
 const MODULES = [
   { id:"publications", title:"Publications", subtitle:"Books & guides", icon:"book-open", href:"/books", status:"Current", accent:"#E6FF57" },
-  { id:"war-room", title:"War Room", subtitle:"Plan. Drill. Win.", icon:"target", href:"https://wallroom.pwpickleball.com", status:"Live", accent:"#FFD166" },
+  { id:"war-room", title:"War Room", subtitle:"Plan. Drill. Win.", icon:"target", href:"https://warroom.pwpickleball.com", status:"Live", accent:"#FFD166" },
   { id:"coaches", title:"Coaches", subtitle:"Find your coach", icon:"graduation-cap", href:"#", status:"Soon", accent:"#8ECAE6" },
   { id:"rating-lab", title:"Rating Lab", subtitle:"Know your level", icon:"chart-column", href:"#", status:"Lab", accent:"#B8F1CC" },
   { id:"social-club", title:"Social Club", subtitle:"Play & connect", icon:"users", href:"#", status:"Club", accent:"#FFC8DD" },
